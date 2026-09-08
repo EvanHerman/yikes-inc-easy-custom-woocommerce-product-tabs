@@ -117,7 +117,7 @@ class YIKES_Custom_Product_Tabs_Premium {
 				<div class="yikes-woo-buy-us-body">
 					<h4><?php _e( 'Check out Custom Product Tabs Pro!', 'yikes-inc-easy-custom-woocommerce-product-tabs' ); ?></h4>
 					<p><?php _e( 'Create global tabs, add tabs to products based on categories or tags, add tab content to search results, and more!', 'yikes-inc-easy-custom-woocommerce-product-tabs' ); ?></p>
-					<a class="button button-primary" href="https://yikesplugins.com/plugin/custom-product-tabs-pro/" target="_blank">
+					<a class="button button-primary" href="https://codeparrots.com/plugin/custom-product-tabs-pro/" target="_blank">
 						<?php _e( 'Custom Product Tabs Pro', 'yikes-inc-easy-custom-woocommerce-product-tabs' ); ?>
 					</a>
 				</div><!-- .yikes-woo-buy-us-body -->
