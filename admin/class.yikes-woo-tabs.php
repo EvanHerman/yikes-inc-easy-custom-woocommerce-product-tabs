@@ -132,7 +132,13 @@ if ( ! class_exists( 'YIKES_Custom_Product_Tabs_Custom_Tabs' ) ) {
 		protected function save_tabs( $post_id, $is_ajax_flag ) {
 			$tab_data = array();
 
-			$number_of_tabs = $_POST['number_of_tabs'];
+			// The Custom Tabs panel always posts this field. If it is missing, the product was saved from a
+			// screen without our panel, so leave the existing tabs alone instead of overwriting them with nothing.
+			if ( ! isset( $_POST['number_of_tabs'] ) ) {
+				return false;
+			}
+
+			$number_of_tabs = absint( $_POST['number_of_tabs'] );
 
 			// Create an array for tab_ids that we will use later
 			$current_saved_tab_id_array = array();
