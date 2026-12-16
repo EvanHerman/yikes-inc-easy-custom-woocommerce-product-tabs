@@ -51,20 +51,32 @@ if ( ! class_exists( 'YIKES_Custom_Product_Tabs_Display' ) ) {
 				// Setup priorty to loop over, and render tabs in proper order
 				$i = 25; 
 
+				// Keys already used by this plugin's tabs on this product.
+				$custom_tab_keys = array();
+
 				foreach ( $product_tabs as $tab ) {
 
 					// Do not show tabs with empty titles on the front end
-					if ( empty( $tab['title'] ) ) {
+					if ( ! is_array( $tab ) || empty( $tab['title'] ) ) {
 						continue;
 					}
 
-					$tab_key = $tab['id']; 
+					// Imported or very old tab data can lack an 'id'; fall back to the title's slug.
+					$tab_key = ! empty( $tab['id'] ) ? $tab['id'] : urldecode( sanitize_title( $tab['title'] ) );
+
+					// Two custom tabs with the same title share a key, so the second one replaced the first.
+					$base_key = $tab_key;
+					$suffix   = 2;
+					while ( isset( $custom_tab_keys[ $tab_key ] ) ) {
+						$tab_key = $base_key . '-' . $suffix++;
+					}
+					$custom_tab_keys[ $tab_key ] = true;
 
 					$tabs[ $tab_key ] = array(
 						'title'		=> $tab['title'],
 						'priority'	=> $i++,
 						'callback'	=> array( $this, 'custom_product_tabs_panel_content' ),
-						'content'	=> $tab['content']
+						'content'	=> isset( $tab['content'] ) ? $tab['content'] : ''
 					);
 				}
 				if ( isset( $tabs['reviews'] ) ) {

@@ -71,7 +71,7 @@
 						printf(
 							/* translators: %s is a link to the knowledge base. */
 							esc_html__( 'Before submitting a support request, please visit our %s where we have step-by-step guides and troubleshooting help.', 'yikes-inc-easy-custom-woocommerce-product-tabs' ),
-							'<a href="https://yikesplugins.com/support/knowledge-base/product/easy-custom-product-tabs-for-woocommerce/" target="_blank">' . esc_html__( 'Knowledge Base', 'yikes-inc-easy-custom-woocommerce-product-tabs' ) . '</a>'
+							'<a href="https://wordpress.org/plugins/yikes-inc-easy-custom-woocommerce-product-tabs/#faq" target="_blank">' . esc_html__( 'Knowledge Base', 'yikes-inc-easy-custom-woocommerce-product-tabs' ) . '</a>'
 						);
 						?>
 					</p>
